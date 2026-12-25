@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  nds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip gorduras_ds.zip
+      - run: docker run --rm -v "$PWD/gorduras_ds:/src" -w /src devkitpro/devkitarm make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jogo
+          path: gorduras_ds/fuga_gorduras.nds
